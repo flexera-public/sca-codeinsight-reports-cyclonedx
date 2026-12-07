@@ -46,6 +46,7 @@ def gather_data_for_report(projectID, reportData, reportOptions):
         projectList.append(projectID)
 
     topLevelProjectID = projectList[0]
+    projectCustomFields = report_data_db.get_project_custom_fields(topLevelProjectID)
 
     for projectID in projectList:
         project_Name = report_data_db.get_projects_data(projectID)
@@ -241,6 +242,7 @@ def gather_data_for_report(projectID, reportData, reportOptions):
     reportData["serialNumber"] = serialNumber
     reportData["projectList"] = projectList
     reportData["inventoryData"] = sortedInventoryData
+    reportData["projectCustomFields"] = projectCustomFields
     if reportOptions["includeVDRReport"]:
         reportData["vulnerabilityVdrData"] = vulnerabilityVdrData
     if reportOptions["includeVEXReport"]:

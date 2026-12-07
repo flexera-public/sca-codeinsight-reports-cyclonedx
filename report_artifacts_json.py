@@ -50,6 +50,12 @@ def generate_json_report(reportData):
     reportDetails["metadata"]["component"] = {}
     reportDetails["metadata"]["component"]["type"] = "application"
     reportDetails["metadata"]["component"]["name"] = reportData["topLevelProjectName"]
+    projectCustomFields = reportData.get("projectCustomFields", [])
+    if projectCustomFields:
+        reportDetails["metadata"]["component"]["properties"] = [
+            {"name": field["label"], "value": field["value"]}
+            for field in projectCustomFields
+        ]
 
     reportDetails["components"] = []
     reportDetails["dependencies"] = []

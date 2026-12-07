@@ -67,6 +67,12 @@ def generate_cyclonedx_report(reportData):
 
     name = ET.SubElement(component, "name")
     version = ET.SubElement(component, "version")
+    projectCustomFields = reportData.get("projectCustomFields", [])
+    if projectCustomFields:
+        propertiesElem = ET.SubElement(component, "properties")
+        for field in projectCustomFields:
+            prop = ET.SubElement(propertiesElem, "property", name=field["label"])
+            prop.text = field["value"]
 
     inventoryComponents = ET.SubElement(root, "components")
 
