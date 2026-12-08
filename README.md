@@ -100,6 +100,8 @@ The above values will be used in place of the **Project Name** for any project r
 **Report Options**
 - Including child projects (True/False) - Determine if child project data will be included or not.
 
+The top-level project's **Country of Origin** and **Application Type** project custom fields are included as properties on the CycloneDX metadata component when they have values.
+
 
 The Code Insight Report Framework will provide the following to the report when initiated:
 
